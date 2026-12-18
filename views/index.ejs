@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de personal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 60px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; cursor: pointer; }
+    .error { margin-top: 20px; color: #c0392b; }
+    .ok { margin-top: 20px; color: #1e7f5c; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f0f0f0; }
+    h2 { margin-top: 36px; }
+    .vacio { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Registro de personal</h1>
+
+  <form method="POST" action="/guardar">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" value="<%= nombre %>" placeholder="Ej: María Pérez">
+
+    <label for="edad">Edad</label>
+    <input type="text" id="edad" name="edad" value="<%= edad %>" placeholder="Ej: 25">
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (guardado) { %>
+    <p class="ok">¡Guardado en la base de datos!</p>
+  <% } %>
+
+  <h2>Personas guardadas</h2>
+
+  <% if (personas.length === 0) { %>
+    <p class="vacio">Todavía no hay personas guardadas.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Nombre</th><th>Edad</th></tr>
+      </thead>
+      <tbody>
+        <% personas.forEach(function (p) { %>
+          <tr>
+            <td><%= p.codigo %></td>
+            <td><%= p.nombre %></td>
+            <td><%= p.edad %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</body>
+</html>
