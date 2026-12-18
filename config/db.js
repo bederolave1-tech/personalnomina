@@ -10,6 +10,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "base01",
+  ssl: process.env.DB_HOST ? { rejectUnauthorized: false } : undefined,
   waitForConnections: true,
   connectionLimit: 10
 });
